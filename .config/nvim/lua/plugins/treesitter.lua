@@ -45,4 +45,28 @@ return {
       },
     },
   },
+
+  -- Sticky context: the module / class / method lines enclosing the cursor
+  -- stay pinned at the top of the window.
+  {
+    "nvim-treesitter/nvim-treesitter-context",
+    event = "LazyFile",
+    opts = {
+      mode = "cursor",
+      max_lines = 6,
+      multiline_threshold = 3,
+      trim_scope = "inner",
+    },
+    keys = {
+      {
+        "<leader>ut",
+        function()
+          local context = require("treesitter-context")
+          context.toggle()
+          vim.notify((context.enabled() and "Enabled" or "Disabled") .. " Treesitter Context")
+        end,
+        desc = "Toggle Treesitter Context",
+      },
+    },
+  },
 }
